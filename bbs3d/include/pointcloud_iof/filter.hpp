@@ -33,7 +33,8 @@ pciof::UnorderedVoxelMap<T> create_voxel_map(const std::vector<Vector3<T>>& poin
   pciof::UnorderedVoxelMap<T> voxel_map;
   const auto inv_voxel_width = 1 / voxel_width;
   for (const auto& point : points3d) {
-    Eigen::Vector3i voxel = (point.array() * inv_voxel_width).template cast<int>().array().floor();
+    // Floor before the cast: a cast truncates toward zero, which would merge (-w, 0) with [0, w).
+    Eigen::Vector3i voxel = (point.array() * inv_voxel_width).floor().template cast<int>();
     voxel_map[voxel].push_back(point);
   }
   return voxel_map;
