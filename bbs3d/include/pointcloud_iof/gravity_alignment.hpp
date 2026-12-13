@@ -8,9 +8,10 @@ Eigen::Matrix4f calc_gravity_alignment_matrix(const Eigen::Vector3f& acc) {
   th.y() = std::atan2(-acc.x(), std::sqrt(acc.y() * acc.y() + acc.z() * acc.z()));
   th.z() = 0.0f;
 
+  // th.x levels acc about x first (y -> 0), th.y then about y (x -> 0): apply Rx, then Ry.
   Eigen::Matrix3f rot;
-  rot = Eigen::AngleAxisf(th.x(), Eigen::Vector3f::UnitX()) * Eigen::AngleAxisf(th.y(), Eigen::Vector3f::UnitY()) *
-        Eigen::AngleAxisf(th.z(), Eigen::Vector3f::UnitZ());
+  rot = Eigen::AngleAxisf(th.z(), Eigen::Vector3f::UnitZ()) * Eigen::AngleAxisf(th.y(), Eigen::Vector3f::UnitY()) *
+        Eigen::AngleAxisf(th.x(), Eigen::Vector3f::UnitX());
   Eigen::Matrix4f mat = Eigen::Matrix4f::Identity();
   mat.block<3, 3>(0, 0) = rot;
 
